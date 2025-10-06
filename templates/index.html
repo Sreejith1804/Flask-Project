@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Inventory Management System{% endblock %}
+
+{% block content %}
+<!-- Navbar is inherited from base.html -->
+
+<!-- Hero Section -->
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <h1 class="display-4">
+            <i class="bi bi-box-seam text-gradient"></i> Inventory Management System
+        </h1>
+        <p class="lead text-muted">Manage your products, locations, and track inventory movements efficiently.</p>
+        <hr class="border-2 border-primary w-25 mx-auto">
+    </div>
+</div>
+
+<!-- Dashboard Cards -->
+<div class="row g-4">
+    <!-- Products Card -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 text-white" style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);">
+            <div class="card-body text-center">
+                <i class="bi bi-box display-1"></i>
+                <h5 class="card-title mt-3">Products</h5>
+                <p class="card-text">Manage your product catalog with detailed descriptions.</p>
+                <a href="{{ url_for('products') }}" class="btn btn-light btn-sm rounded-pill">
+                    <i class="bi bi-arrow-right"></i> View Products
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Locations Card -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 text-white" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+            <div class="card-body text-center">
+                <i class="bi bi-geo-alt display-1"></i>
+                <h5 class="card-title mt-3">Locations</h5>
+                <p class="card-text">Manage warehouses and storage locations.</p>
+                <a href="{{ url_for('locations') }}" class="btn btn-light btn-sm rounded-pill">
+                    <i class="bi bi-arrow-right"></i> View Locations
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movements Card -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 text-white" style="background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);">
+            <div class="card-body text-center">
+                <i class="bi bi-arrow-left-right display-1"></i>
+                <h5 class="card-title mt-3">Movements</h5>
+                <p class="card-text">Track product movements between locations.</p>
+                <a href="{{ url_for('movements') }}" class="btn btn-light btn-sm rounded-pill">
+                    <i class="bi bi-arrow-right"></i> View Movements
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Card -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 text-white" style="background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);">
+            <div class="card-body text-center">
+                <i class="bi bi-bar-chart display-1"></i>
+                <h5 class="card-title mt-3">Reports</h5>
+                <p class="card-text">View inventory balance and analytics.</p>
+                <a href="{{ url_for('reports') }}" class="btn btn-light btn-sm rounded-pill">
+                    <i class="bi bi-arrow-right"></i> View Reports
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Gradient text for hero */
+    .text-gradient {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Card hover animation */
+    .card:hover {
+        transform: translateY(-5px);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Navbar Styles */
+    .navbar {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        padding: 1rem 2rem;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+
+    .navbar a.nav-link {
+        color: #fff !important;
+        font-weight: 500;
+        margin: 0 0.5rem;
+        transition: color 0.3s;
+    }
+
+    .navbar a.nav-link:hover {
+        color: #ffd700 !important;
+    }
+
+    .navbar .btn {
+        border-radius: 50px;
+        padding: 0.4rem 1rem;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+
+    .navbar .btn-primary {
+        background: #ff416c;
+        border: none;
+    }
+
+    .navbar .btn-primary:hover {
+        background: #ff4b2b;
+        box-shadow: 0 5px 15px rgba(255,75,43,0.4);
+    }
+
+    /* Sticky effect on scroll */
+    .navbar.scrolled {
+        background: #2575fc;
+        padding: 0.5rem 2rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+</style>
+
+<script>
+    // Add sticky/scrolled class on scroll
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if(window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{% if product %}Edit{% else %}Add{% endif %} Product - Inventory Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="text-gradient">
+            <i class="bi bi-box"></i> 
+            {% if product %}Edit Product{% else %}Add New Product{% endif %}
+        </h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('products') }}">Products</a></li>
+                <li class="breadcrumb-item active">{% if product %}Edit{% else %}Add{% endif %}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Product Name <span class="text-danger">*</span></label>
+                        <input type="text" 
+                               class="form-control rounded-pill" 
+                               id="name" 
+                               name="name" 
+                               value="{{ product.name if product else '' }}"
+                               required
+                               maxlength="100">
+                        <div class="form-text">Enter a unique product name</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control rounded" 
+                                  id="description" 
+                                  name="description" 
+                                  rows="4">{{ product.description if product else '' }}</textarea>
+                        <div class="form-text">Optional: Add product details and specifications</div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('products') }}" class="btn btn-secondary rounded-pill shadow-sm">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary rounded-pill shadow-sm">
+                            <i class="bi bi-check-circle"></i> 
+                            {% if product %}Update{% else %}Save{% endif %} Product
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.text-gradient {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    border-color: #007bff;
+}
+</style>
+{% endblock %}
